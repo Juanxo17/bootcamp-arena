@@ -2,7 +2,7 @@
 
 Sitio del bootcamp interno basado en el material de [ARENA](https://learn.arena.education): cronograma interactivo, módulos, metodología y recursos.
 
-Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de compilación).
+Es un sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de compilación) con una función de Vercel para guardar el cronograma.
 
 ## Estructura
 
@@ -11,22 +11,23 @@ index.html              Página
 styles.css              Estilos
 app.js                  Cronograma interactivo y render de contenido
 data/cronograma.json    Fuente de verdad: módulos, sesiones y recursos
+api/guardar.js          Función de Vercel que guarda el cronograma en GitHub
 ```
 
 ## Cómo actualizar el cronograma
 
-Todo el contenido sale de `data/cronograma.json`. Hay dos formas de cambiarlo:
+Todo el contenido sale de `data/cronograma.json`.
 
 **Desde la página (recomendado)**
 1. Abrir el sitio y pulsar **Editar cronograma**.
 2. Seleccionar una sesión para cambiar su fecha, tipo, módulo, parte o secciones. También se pueden agregar, duplicar o eliminar sesiones.
-3. Pulsar **Descargar cronograma.json**.
-4. Reemplazar `data/cronograma.json` en el repositorio con el archivo descargado y hacer commit. Vercel publica el cambio automáticamente.
+3. Escribir la clave de edición (y, opcionalmente, el nombre) y pulsar **Guardar para todos**.
 
-Los cambios hechos en modo edición se guardan solo en el navegador de quien edita hasta que se publique el archivo. **Descartar cambios** vuelve a la versión publicada.
+La página envía el cronograma a la función `api/guardar.js`, que valida los datos y hace commit de `data/cronograma.json` en este repositorio. Vercel publica la nueva versión en uno o dos minutos. Cada cambio queda en el historial de commits, así que se puede revisar o revertir.
+
+Mientras se edita, los cambios se guardan en el navegador de quien edita. **Descartar cambios** vuelve a la versión publicada y **Descargar copia** baja el JSON.
 
 **Editando el JSON directamente**
-Cada sesión tiene esta forma:
 
 ```json
 { "id": "s01", "fecha": "2026-12-28", "tipo": "teoria", "modulo": "M0", "parte": "", "secciones": ["0.0", "0.1"] }
@@ -36,6 +37,19 @@ Cada sesión tiene esta forma:
 - `modulo`: `M0` a `M4`.
 - `secciones`: códigos definidos en el módulo correspondiente.
 
+## Configuración del guardado compartido
+
+En Vercel, *Settings › Environment Variables*:
+
+| Variable | Valor |
+|---|---|
+| `GITHUB_TOKEN` | Token *fine-grained* de GitHub con acceso solo a este repositorio y permiso **Contents: Read and write**. |
+| `EDIT_PASSWORD` | La clave de edición que se comparte con los monitores. |
+| `GITHUB_REPO` | Opcional. Por defecto `Juanxo17/bootcamp-arena`. |
+| `GITHUB_BRANCH` | Opcional. Por defecto `main`. |
+
+Después de agregar o cambiar variables hay que volver a desplegar. El token nunca va en el código.
+
 ## Ver en local
 
 ```bash
@@ -44,10 +58,11 @@ npx serve .
 python3 -m http.server 8000
 ```
 
-Abrir el `index.html` directamente desde el sistema de archivos no funciona, porque el navegador bloquea la carga del JSON.
+Abrir el `index.html` directamente desde el sistema de archivos no funciona, porque el navegador bloquea la carga del JSON. En local, el guardado compartido solo funciona con `vercel dev`.
 
 ## Despliegue en Vercel
 
 1. Importar el repositorio en Vercel.
 2. Framework preset: **Other**. Sin comando de build. Directorio de salida: la raíz del repositorio.
-3. Desplegar.
+3. Configurar las variables de entorno de la sección anterior.
+4. Desplegar. Vercel detecta la función de `api/` automáticamente.

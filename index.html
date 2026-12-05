@@ -66,12 +66,21 @@
         <div class="filters" role="group" aria-label="Filtrar por módulo" id="filters"></div>
 
         <div class="editbar" id="editbar" hidden>
-          <p class="editbar__msg" id="edit-msg">Modo edición. Los cambios se guardan en este navegador. Para publicarlos, descargá el archivo y reemplazá <code>data/cronograma.json</code> en el repositorio.</p>
+          <p class="editbar__msg" id="edit-msg" role="status">Modo edición. Mientras editás, los cambios se guardan en este navegador. Usá «Guardar para todos» para publicarlos.</p>
           <div class="editbar__actions">
             <button type="button" class="btn" id="btn-add">Agregar sesión</button>
-            <button type="button" class="btn" id="btn-export">Descargar cronograma.json</button>
             <button type="button" class="btn btn--danger" id="btn-reset">Descartar cambios</button>
+            <button type="button" class="btn btn--quiet" id="btn-export">Descargar copia</button>
           </div>
+          <form class="savebar" id="save-form">
+            <label>Tu nombre
+              <input type="text" id="save-autor" autocomplete="name" maxlength="60" placeholder="Opcional">
+            </label>
+            <label>Clave de edición
+              <input type="password" id="save-clave" autocomplete="current-password" required>
+            </label>
+            <button type="submit" class="btn btn--primary" id="btn-save">Guardar para todos</button>
+          </form>
         </div>
 
         <div class="schedule__body">

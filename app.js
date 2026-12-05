@@ -414,7 +414,7 @@
   function exportJSON() {
     const out = { ...state.data, actualizado: toISO(today()), sesiones: sorted() };
     download("cronograma.json", JSON.stringify(out, null, 2) + "\n", "application/json");
-    setEditMsg("Archivo descargado. Reemplazá data/cronograma.json en el repositorio con este archivo y publicá el cambio.");
+    setEditMsg("Copia descargada. Para publicar los cambios usá «Guardar para todos».");
   }
 
   function resetLocal() {
@@ -423,6 +423,40 @@
     state.selected = (nextSession() || sorted()[0])?.id || null;
     renderAll();
     setEditMsg("Se descartaron los cambios. Estás viendo el cronograma publicado.");
+  }
+
+  async function saveShared(e) {
+    e.preventDefault();
+    const clave = $("#save-clave").value;
+    const autor = $("#save-autor").value.trim();
+    if (!clave) { setEditMsg("Escribí la clave de edición para guardar."); $("#save-clave").focus(); return; }
+    const btn = $("#btn-save");
+    btn.disabled = true;
+    btn.textContent = "Guardando…";
+    setEditMsg("Guardando el cronograma…");
+    try {
+      const res = await fetch("api/guardar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ clave, autor, data: { ...state.data, sesiones: sorted() } })
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status === 404) throw new Error("El guardado compartido no está disponible en esta versión del sitio. Usá «Descargar copia».");
+        throw new Error(body.error || `No se pudo guardar (${res.status}).`);
+      }
+      state.base = body.data || structuredClone(state.data);
+      state.data = structuredClone(state.base);
+      clearLocal();
+      $("#save-clave").value = "";
+      renderAll();
+      setEditMsg("Guardado para todos. El sitio publica la nueva versión en uno o dos minutos.");
+    } catch (err) {
+      setEditMsg(err.message || "No se pudo guardar. Revisá la conexión y volvé a intentarlo.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Guardar para todos";
+    }
   }
 
   function setEditMsg(msg) { $("#edit-msg").textContent = msg; }
@@ -487,6 +521,7 @@
     $("#btn-export").addEventListener("click", exportJSON);
     $("#btn-reset").addEventListener("click", resetLocal);
     $("#btn-ics").addEventListener("click", exportICS);
+    $("#save-form").addEventListener("submit", saveShared);
   }
 
   async function init() {
