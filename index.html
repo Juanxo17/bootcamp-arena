@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootcamp ARENA · Semillero de Inteligencia Artificial</title>
+  <meta name="description" content="Cronograma, módulos y recursos del Bootcamp ARENA del Semillero de Inteligencia Artificial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A2230'/%3E%3Crect x='6' y='8' width='4' height='16' fill='%233E5C8A'/%3E%3Crect x='11' y='8' width='4' height='16' fill='%236B4A9B'/%3E%3Crect x='16' y='8' width='4' height='16' fill='%231E7A72'/%3E%3Crect x='21' y='8' width='5' height='16' fill='%23B27A12'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#cronograma">Ir al cronograma</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#inicio">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>Bootcamp ARENA</span>
+      </a>
+      <nav aria-label="Secciones">
+        <ul class="nav">
+          <li><a href="#cronograma">Cronograma</a></li>
+          <li><a href="#modulos">Módulos</a></li>
+          <li><a href="#metodologia">Cómo trabajamos</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="hero__org" data-bind="organizacion">Semillero de Inteligencia Artificial</p>
+        <h1 class="hero__title">Bootcamp ARENA</h1>
+        <p class="hero__lead" id="hero-lead">Un recorrido guiado por el material de ARENA: del funcionamiento interno de una red neuronal a la investigación actual en alineamiento de modelos de IA.</p>
+      </div>
+      <aside class="next" id="next" aria-live="polite">
+        <p class="next__label">Próxima sesión</p>
+        <div class="next__body" id="next-body">
+          <p class="next__empty">Cargando cronograma…</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="cronograma" class="schedule" aria-labelledby="cronograma-titulo">
+      <div class="wrap">
+        <div class="schedule__head">
+          <div>
+            <h2 id="cronograma-titulo">Cronograma</h2>
+            <p class="schedule__note" id="nota-fechas"></p>
+          </div>
+          <div class="toolbar" role="toolbar" aria-label="Opciones del cronograma">
+            <div class="seg" role="group" aria-label="Vista">
+              <button type="button" class="seg__btn" data-view="semanas" aria-pressed="true">Semanas</button>
+              <button type="button" class="seg__btn" data-view="lista" aria-pressed="false">Lista</button>
+            </div>
+            <button type="button" class="btn" id="btn-ics">Agregar a mi calendario</button>
+            <button type="button" class="btn btn--quiet" id="btn-edit" aria-pressed="false">Editar cronograma</button>
+          </div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar por módulo" id="filters"></div>
+
+        <div class="editbar" id="editbar" hidden>
+          <p class="editbar__msg" id="edit-msg">Modo edición. Los cambios se guardan en este navegador. Para publicarlos, descargá el archivo y reemplazá <code>data/cronograma.json</code> en el repositorio.</p>
+          <div class="editbar__actions">
+            <button type="button" class="btn" id="btn-add">Agregar sesión</button>
+            <button type="button" class="btn" id="btn-export">Descargar cronograma.json</button>
+            <button type="button" class="btn btn--danger" id="btn-reset">Descartar cambios</button>
+          </div>
+        </div>
+
+        <div class="schedule__body">
+          <div class="board" id="board" tabindex="-1"></div>
+          <aside class="detail" id="detail" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="modulos" class="modules wrap" aria-labelledby="modulos-titulo">
+      <h2 id="modulos-titulo">Módulos</h2>
+      <p class="section-lead">Los cinco capítulos de ARENA, en su orden original. Cada uno se abre con una sesión teórica y se cierra con una práctica guiada sobre los notebooks.</p>
+      <ol class="modlist" id="modlist"></ol>
+    </section>
+
+    <section id="metodologia" class="method wrap" aria-labelledby="metodologia-titulo">
+      <h2 id="metodologia-titulo">Cómo trabajamos cada semana</h2>
+      <ol class="steps">
+        <li class="step">
+          <h3>Lectura previa</h3>
+          <p>Antes de cada sesión, cada participante lee las secciones de ARENA de la semana. Es el compromiso mínimo para llegar a clase con contexto.</p>
+        </li>
+        <li class="step">
+          <h3>Sesión teórica</h3>
+          <p>El monitor del módulo presenta los conceptos centrales, aclara dudas y prepara el terreno para el código.</p>
+        </li>
+        <li class="step">
+          <h3>Sesión práctica</h3>
+          <p>Recorremos juntos los notebooks de la semana. Nadie se enfrenta solo a los ejercicios.</p>
+        </li>
+        <li class="step">
+          <h3>Estudio independiente</h3>
+          <p>El material de ARENA está pensado para jornadas completas. Profundizar, terminar los ejercicios e ir más allá es trabajo de cada uno.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="recursos" class="resources wrap" aria-labelledby="recursos-titulo">
+      <h2 id="recursos-titulo">Recursos</h2>
+      <ul class="reslist" id="reslist"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p><span data-bind="organizacion">Semillero de Inteligencia Artificial</span>. Dirigido por <span data-bind="director">Profesor Gilber Alexis</span>.</p>
+      <p>Material base: <a href="https://www.arena.education">ARENA</a>, Alignment Research Engineer Accelerator.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
