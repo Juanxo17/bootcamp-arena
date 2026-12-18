@@ -218,7 +218,7 @@
           "nombre": "Investigator Agents"
         }
       ],
-      "semanas": 2
+      "semanas": 3
     }
   ],
   "sesiones": [
@@ -492,11 +492,10 @@
       "fecha": "2027-03-31",
       "tipo": "teoria",
       "modulo": "M4",
-      "parte": "Semana 1 de 2",
+      "parte": "Semana 1 de 3",
       "secciones": [
         "4.1",
-        "4.2",
-        "4.3"
+        "4.2"
       ]
     },
     {
@@ -504,11 +503,10 @@
       "fecha": "2027-04-03",
       "tipo": "practica",
       "modulo": "M4",
-      "parte": "Semana 1 de 2",
+      "parte": "Semana 1 de 3",
       "secciones": [
         "4.1",
-        "4.2",
-        "4.3"
+        "4.2"
       ]
     },
     {
@@ -516,10 +514,10 @@
       "fecha": "2027-04-07",
       "tipo": "teoria",
       "modulo": "M4",
-      "parte": "Semana 2 de 2",
+      "parte": "Semana 2 de 3",
       "secciones": [
-        "4.4",
-        "4.5"
+        "4.3",
+        "4.4"
       ]
     },
     {
@@ -527,9 +525,29 @@
       "fecha": "2027-04-10",
       "tipo": "practica",
       "modulo": "M4",
-      "parte": "Semana 2 de 2",
+      "parte": "Semana 2 de 3",
       "secciones": [
-        "4.4",
+        "4.3",
+        "4.4"
+      ]
+    },
+    {
+      "id": "s27",
+      "fecha": "2027-04-14",
+      "tipo": "teoria",
+      "modulo": "M4",
+      "parte": "Semana 3 de 3",
+      "secciones": [
+        "4.5"
+      ]
+    },
+    {
+      "id": "s28",
+      "fecha": "2027-04-17",
+      "tipo": "practica",
+      "modulo": "M4",
+      "parte": "Semana 3 de 3",
+      "secciones": [
         "4.5"
       ]
     }
@@ -562,13 +580,13 @@
     }
   ],
   "plan": {
-    "inicio": "2027-01-04",
     "dias": [
       3,
       6
     ],
     "saltar": [
       "2027-03-22"
-    ]
+    ],
+    "inicio": "2027-01-04"
   }
 }
