@@ -401,35 +401,56 @@
     return `s${String(n).padStart(2, "0")}`;
   }
 
-  // Siguiente / anterior día de clase según el plan (miércoles y sábado, saltando semanas marcadas).
-  function stepSlot(fecha, dir) {
+  // Reacomoda el cronograma: cada módulo arranca un miércoles (primer día de clase)
+  // y sus sesiones van seguidas; si un módulo termina en el primer día, el segundo
+  // día de esa semana queda libre. Respeta las semanas de plan.saltar.
+  function repack(perModule) {
     const dias = planDias();
     const skip = new Set((state.data.plan && state.data.plan.saltar) || []);
-    let d = parseDate(fecha);
-    for (let i = 0; i < 400; i++) {
-      d = addDays(d, dir);
-      if (dias.includes(d.getDay()) && !skip.has(toISO(startOfWeek(d)))) return toISO(d);
+    const first = sorted()[0];
+    let week = startOfWeek(parseDate((state.data.plan && state.data.plan.inicio) || (first ? first.fecha : toISO(today()))));
+    for (const m of state.data.modulos) {
+      const own = perModule[m.id] || [];
+      if (!own.length) continue;
+      let half = 0;
+      for (const ses of own) {
+        while (skip.has(toISO(week))) week = addDays(week, 7);
+        ses.fecha = toISO(addDays(week, dias[half] - 1));
+        half++;
+        if (half === dias.length) { half = 0; week = addDays(week, 7); }
+      }
+      if (half !== 0) week = addDays(week, 7);
     }
-    return fecha;
   }
 
-  // Posición (índice en la lista ordenada) donde termina un módulo.
-  function endOfModule(modId) {
-    const list = sorted();
-    const order = (id) => state.data.modulos.findIndex((m) => m.id === id);
-    let p = -1;
-    list.forEach((x, i) => { if (order(x.modulo) <= order(modId)) p = i; });
-    return p + 1;
+  function byModule(data) {
+    const map = {};
+    for (const m of data.modulos) map[m.id] = [];
+    [...data.sesiones].sort((a, b) => a.fecha.localeCompare(b.fecha) || TIPO_ORDEN.indexOf(a.tipo) - TIPO_ORDEN.indexOf(b.tipo))
+      .forEach((x) => (map[x.modulo] = map[x.modulo] || []).push(x));
+    return map;
   }
 
-  function insertAt(p, ses) {
-    const list = sorted();
-    if (p >= list.length) ses.fecha = list.length ? stepSlot(list[list.length - 1].fecha, 1) : toISO(addDays(startOfWeek(today()), planDias()[0] - 1));
-    else {
-      ses.fecha = list[p].fecha;
-      for (let i = list.length - 1; i >= p; i--) list[i].fecha = stepSlot(list[i].fecha, 1);
-    }
+  // Inserta una sesión en la posición k dentro de su módulo y reacomoda.
+  function insertInModule(ses, k) {
+    const map = byModule(state.data);
+    const own = map[ses.modulo] || (map[ses.modulo] = []);
+    own.splice(Math.min(k, own.length), 0, ses);
     state.data.sesiones.push(ses);
+    repack(map);
+  }
+
+  // Simula la inserción para mostrar la fecha resultante y cuántas sesiones cambian.
+  function previewInsert(modulo, k, tipo) {
+    const saved = state.data;
+    const clone = structuredClone(saved);
+    state.data = clone;
+    const before = new Map(clone.sesiones.map((x) => [x.id, x.fecha]));
+    const ses = { id: "__nueva__", fecha: "", tipo, modulo, parte: "", secciones: [] };
+    insertInModule(ses, k);
+    const moved = clone.sesiones.filter((x) => before.has(x.id) && before.get(x.id) !== x.fecha).length;
+    state.data = saved;
+    return { fecha: ses.fecha, moved };
   }
 
   function addSession() {
@@ -443,24 +464,21 @@
 
   function renderAddPanel(box) {
     const a = state.adding;
-    const list = sorted();
     const mod = modById(a.modulo);
-    const own = list.map((x, i) => ({ x, i })).filter((o) => o.x.modulo === a.modulo);
-    const endP = endOfModule(a.modulo);
-    if (a.pos === null || a.pos > list.length) a.pos = endP;
-    const fechaNueva = a.pos >= list.length ? (list.length ? stepSlot(list[list.length - 1].fecha, 1) : null) : list[a.pos].fecha;
-    const despues = list.length - a.pos;
-    const tipoDefault = fechaNueva && parseDate(fechaNueva).getDay() === planDias()[1] ? "practica" : "teoria";
-    if (!a.tipo) a.tipo = tipoDefault;
+    const own = byModule(state.data)[a.modulo] || [];
+    if (a.pos === null || a.pos > own.length) a.pos = own.length;
+    if (!a.tipo) a.tipo = own.length && own[own.length - 1].tipo === "teoria" ? "practica" : "teoria";
+    const pv = previewInsert(a.modulo, a.pos, a.tipo);
     box.style.setProperty("--c", mod?.color || "#888");
 
-    const opts = own.map((o) => el("button", {
-      type: "button", class: "pick", "aria-pressed": String(a.pos === o.i),
-      onclick: () => { a.pos = o.i; a.tipo = null; renderDetail(); }
-    }, shortDay(parseDate(o.x.fecha)) + " " + dm(parseDate(o.x.fecha)).replace(/^\d+ (de )?/, "")));
+    const label = (f) => `${shortDay(parseDate(f))} ${dm(parseDate(f)).replace(/^\d+ (de )?/, "")}`;
+    const opts = own.map((x, i) => el("button", {
+      type: "button", class: "pick", "aria-pressed": String(a.pos === i),
+      onclick: () => { a.pos = i; renderDetail(); }
+    }, `Antes del ${label(x.fecha)}`));
     opts.push(el("button", {
-      type: "button", class: "pick", "aria-pressed": String(a.pos === endP),
-      onclick: () => { a.pos = endP; a.tipo = null; renderDetail(); }
+      type: "button", class: "pick", "aria-pressed": String(a.pos === own.length),
+      onclick: () => { a.pos = own.length; renderDetail(); }
     }, "Al final del módulo"));
 
     box.append(el("div", { class: "form" },
@@ -468,17 +486,16 @@
       el("label", {}, "Módulo",
         el("select", { onchange: (e) => { a.modulo = e.target.value; a.pos = null; a.tipo = null; renderDetail(); } },
           ...state.data.modulos.map((m) => el("option", { value: m.id, selected: m.id === a.modulo }, `M${m.capitulo} ${m.nombre}`)))),
-      el("fieldset", { class: "picks" }, el("legend", {}, "Fecha de la sesión nueva"), ...opts),
+      el("fieldset", { class: "picks" }, el("legend", {}, "Dónde va la sesión nueva"), ...opts),
       el("label", {}, "Tipo",
-        el("select", { onchange: (e) => { a.tipo = e.target.value; } },
+        el("select", { onchange: (e) => { a.tipo = e.target.value; renderDetail(); } },
           ...Object.entries(TIPOS).map(([k, v]) => el("option", { value: k, selected: a.tipo === k }, v)))),
-      el("p", { class: "form__hint", role: "status" }, fechaNueva
-        ? `Se agrega el ${longDate(parseDate(fechaNueva)).toLowerCase()}.${despues > 0 ? ` ${despues === 1 ? "La sesión siguiente se corre" : `Las ${despues} sesiones siguientes se corren`} un turno.` : ""}`
-        : "Se agrega como primera sesión."),
+      el("p", { class: "form__hint", role: "status" },
+        `Queda el ${longDate(parseDate(pv.fecha)).toLowerCase()}.${pv.moved ? ` ${pv.moved === 1 ? "Cambia la fecha de 1 sesión" : `Cambia la fecha de ${pv.moved} sesiones`}; cada módulo sigue empezando un miércoles.` : ""}`),
       el("div", { class: "form__row" },
         el("button", { type: "button", class: "btn btn--primary", onclick: () => {
-          const ses = { id: newId(), fecha: "", tipo: a.tipo || tipoDefault, modulo: a.modulo, parte: "Sesión adicional", secciones: [] };
-          insertAt(a.pos, ses);
+          const ses = { id: newId(), fecha: "", tipo: a.tipo, modulo: a.modulo, parte: "Sesión adicional", secciones: [] };
+          insertInModule(ses, a.pos);
           state.adding = null;
           state.selected = ses.id;
           commit();
@@ -489,13 +506,11 @@
   }
 
   function remove(s) {
-    const list = sorted();
-    const p = list.findIndex((x) => x.id === s.id);
-    for (let i = p + 1; i < list.length; i++) list[i].fecha = stepSlot(list[i].fecha, -1);
     state.data.sesiones = state.data.sesiones.filter((x) => x.id !== s.id);
-    state.selected = sorted()[Math.min(p, state.data.sesiones.length - 1)]?.id || null;
+    repack(byModule(state.data));
+    state.selected = (sorted().find((x) => x.modulo === s.modulo) || sorted()[0])?.id || null;
     commit();
-    setEditMsg(`Se eliminó la sesión del ${longDate(parseDate(s.fecha)).toLowerCase()} y las siguientes se recorrieron un turno. Si fue un error, usá «Descartar cambios».`);
+    setEditMsg(`Se eliminó la sesión del ${longDate(parseDate(s.fecha)).toLowerCase()} y el cronograma se reacomodó. Si fue un error, usá «Descartar cambios».`);
   }
 
   function exportJSON() {

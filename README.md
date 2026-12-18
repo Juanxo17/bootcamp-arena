@@ -21,7 +21,7 @@ Todo el contenido sale de `data/cronograma.json`.
 **Desde la página (recomendado)**
 1. Abrir el sitio y pulsar **Editar cronograma**.
 2. Para cambiar cuánto dura un módulo, usar **Duración por módulo**: escribir las semanas de cada módulo y pulsar **Reorganizar cronograma**. Las fechas se recalculan en orden (dos sesiones por semana, miércoles y sábado, saltando las semanas de `plan.saltar`) y las secciones se reparten entre las semanas.
-3. Para agregar una sesión, pulsar **Agregar sesión**, escoger el módulo y la fecha (una de las del módulo o «Al final del módulo»). Las sesiones siguientes se corren un turno (miércoles → sábado → miércoles). Al eliminar una sesión, las siguientes se recorren hacia atrás.
+3. Para agregar una sesión, pulsar **Agregar sesión**, escoger el módulo y la fecha (una de las del módulo o «Al final del módulo»). El cronograma se reacomoda solo: cada módulo empieza un miércoles con sus sesiones seguidas; si un módulo termina en miércoles, ese sábado queda libre. Lo mismo al eliminar una sesión.
 4. Seleccionar una sesión para cambiar su fecha, tipo, módulo, parte o secciones.
 5. Escribir la clave de edición (y, opcionalmente, el nombre) y pulsar **Guardar para todos**.
 
