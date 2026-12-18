@@ -21,12 +21,13 @@ Todo el contenido sale de `data/cronograma.json`.
 **Desde la página (recomendado)**
 1. Abrir el sitio y pulsar **Editar cronograma**.
 2. Para cambiar cuánto dura un módulo, usar **Duración por módulo**: escribir las semanas de cada módulo y pulsar **Reorganizar cronograma**. Las fechas se recalculan en orden (dos sesiones por semana, miércoles y sábado, saltando las semanas de `plan.saltar`) y las secciones se reparten entre las semanas.
-3. Seleccionar una sesión para cambiar su fecha, tipo, módulo, parte o secciones. También se pueden agregar, duplicar o eliminar sesiones.
-4. Escribir la clave de edición (y, opcionalmente, el nombre) y pulsar **Guardar para todos**.
+3. Para agregar una sesión, pulsar **Agregar sesión**, escoger el módulo y la fecha (una de las del módulo o «Al final del módulo»). Las sesiones siguientes se corren un turno (miércoles → sábado → miércoles). Al eliminar una sesión, las siguientes se recorren hacia atrás.
+4. Seleccionar una sesión para cambiar su fecha, tipo, módulo, parte o secciones.
+5. Escribir la clave de edición (y, opcionalmente, el nombre) y pulsar **Guardar para todos**.
 
 La página envía el cronograma a la función `api/guardar.js`, que valida los datos y hace commit de `data/cronograma.json` en este repositorio. Vercel publica la nueva versión en uno o dos minutos. Cada cambio queda en el historial de commits, así que se puede revisar o revertir.
 
-Mientras se edita, los cambios se guardan en el navegador de quien edita. **Descartar cambios** vuelve a la versión publicada y **Descargar copia** baja el JSON.
+Mientras se edita, los cambios quedan como borrador en el navegador de quien edita; una barra inferior indica cuántos cambios hay sin publicar. **Descartar cambios** vuelve a la versión publicada y **Descargar copia** baja el JSON.
 
 **Editando el JSON directamente**
 

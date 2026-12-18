@@ -130,6 +130,14 @@
     </section>
   </main>
 
+  <div class="draftbar" id="draftbar" role="region" aria-label="Cambios sin publicar" hidden>
+    <p id="draft-count">Borrador sin publicar.</p>
+    <div class="draftbar__actions">
+      <button type="button" class="btn btn--primary" id="draft-save">Revisar y guardar</button>
+      <button type="button" class="btn btn--danger" id="draft-discard">Descartar cambios</button>
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="wrap footer__inner">
       <p><span data-bind="organizacion">Semillero de Inteligencia Artificial</span>. Dirigido por <span data-bind="director">Profesor Gilber Alexis</span>.</p>

@@ -18,6 +18,7 @@
     view: "semanas",
     editing: false,
     selected: null,   // id de sesión
+    adding: null,     // panel «Agregar sesión» abierto
     hidden: new Set() // módulos ocultos por filtro
   };
 
@@ -155,6 +156,17 @@
   }
 
   /* ---------- Render: tablero ---------- */
+  const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const planDias = () => (state.data.plan && state.data.plan.dias) || [3, 6];
+  // Fila (0 = primer día de clase, 1 = segundo) según el día de la semana de la sesión.
+  function rowOf(s) {
+    const wd = parseDate(s.fecha).getDay();
+    const dias = planDias();
+    let best = 0;
+    dias.forEach((d, i) => { if (Math.abs(d - wd) < Math.abs(dias[best] - wd)) best = i; });
+    return best;
+  }
+
   function renderBoard() {
     const board = $("#board");
     board.textContent = "";
@@ -165,12 +177,11 @@
     if (state.view === "lista") return renderList(board);
 
     const { weeks, start } = weeksModel();
-    const tipos = [...new Set([...TIPO_ORDEN, ...state.data.sesiones.map((s) => s.tipo)])].filter((t) => state.data.sesiones.some((s) => s.tipo === t));
+    const dias = planDias();
     const grid = el("div", { class: "weeks", style: `--cols:${weeks.length}` });
     const next = nextSession();
     const t = today();
 
-    // Encabezado de semanas
     grid.append(el("div", { class: "weeks__corner" }));
     for (const w of weeks) {
       grid.append(el("div", { class: "weeks__head" },
@@ -178,18 +189,21 @@
         el("span", { class: "weeks__range" }, `${dm(w.start)} – ${dm(addDays(w.start, 6))}`)));
     }
 
-    // Banda de módulos
+    // Banda de módulos: cada semana se divide en dos mitades (un día de clase cada una)
     grid.append(el("div", { class: "band__label" }, "Módulo"));
-    const band = el("div", { class: "band" });
-    let run = null;
+    const band = el("div", { class: "band", style: `grid-template-columns:repeat(${weeks.length * 2}, minmax(42px, 1fr))` });
     const runs = [];
     for (const w of weeks) {
-      const mod = w.sessions[0]?.modulo || null;
-      if (run && run.mod === mod) run.end = w.i;
-      else { run = { mod, start: w.i, end: w.i }; runs.push(run); }
+      for (let half = 0; half < 2; half++) {
+        const ses = w.sessions.find((x) => rowOf(x) === half);
+        const mod = ses ? ses.modulo : null;
+        const pos = w.i * 2 + half;
+        const last = runs[runs.length - 1];
+        if (mod && last && last.mod === mod && last.end === pos - 1) last.end = pos;
+        else if (mod) runs.push({ mod, start: pos, end: pos });
+      }
     }
     for (const r of runs) {
-      if (!r.mod) continue;
       const m = modById(r.mod);
       band.append(el("div", {
         class: `band__seg${state.hidden.has(r.mod) ? " is-dim" : ""}`,
@@ -199,18 +213,17 @@
     }
     grid.append(band);
 
-    // Filas por tipo de sesión
-    tipos.forEach((tipo, ti) => {
-      const last = ti === tipos.length - 1;
-      grid.append(el("div", { class: `row__label${last ? " is-lastrow" : ""}` }, TIPOS[tipo] ? TIPOS[tipo].replace("Sesión ", "").replace(/^./, (c) => c.toUpperCase()) : tipo));
+    // Filas por día de clase
+    dias.forEach((dia, ri) => {
+      const last = ri === dias.length - 1;
+      grid.append(el("div", { class: `row__label${last ? " is-lastrow" : ""}` }, cap(DIAS[dia])));
       for (const w of weeks) {
         const cell = el("div", { class: `cell${last ? " is-lastrow" : ""}` });
-        for (const s of w.sessions.filter((x) => x.tipo === tipo)) cell.append(slot(s, next, t));
+        for (const s of w.sessions.filter((x) => rowOf(x) === ri)) cell.append(slot(s, next, t));
         grid.append(cell);
       }
     });
 
-    // Línea de hoy
     if (start) {
       const offset = dayDiff(start, t);
       const total = weeks.length * 7;
@@ -237,7 +250,7 @@
       onclick: () => select(s.id)
     },
       el("span", { class: "slot__day" }, shortDay(d)),
-      el("span", { class: "slot__mod" }, s.parte || (m ? m.nombre : s.modulo)));
+      el("span", { class: "slot__mod" }, s.tipo === "teoria" ? "Teoría" : s.tipo === "practica" ? "Práctica" : (TIPOS[s.tipo] || s.tipo)));
   }
 
   function renderList(board) {
@@ -266,6 +279,7 @@
   function renderDetail() {
     const box = $("#detail");
     box.textContent = "";
+    if (state.editing && state.adding) return renderAddPanel(box);
     const s = sessionById(state.selected);
     if (!s) {
       box.append(el("p", {}, "Elegí una sesión del cronograma para ver su contenido."));
@@ -332,7 +346,6 @@
         el("input", { type: "text", value: s.parte || "", placeholder: "Por ejemplo: Primera parte", onchange: (e) => update({ parte: e.target.value.trim() }) })),
       secBox,
       el("div", { class: "form__row" },
-        el("button", { type: "button", class: "btn", onclick: () => duplicate(s) }, "Duplicar"),
         el("button", { type: "button", class: "btn btn--danger", onclick: () => remove(s) }, "Eliminar sesión"))
     ));
   }
@@ -371,6 +384,7 @@
 
   /* ---------- Acciones ---------- */
   function select(id) {
+    state.adding = null;
     state.selected = id;
     renderBoard();
     renderDetail();
@@ -387,28 +401,101 @@
     return `s${String(n).padStart(2, "0")}`;
   }
 
-  function addSession() {
-    const list = sorted();
-    const last = list[list.length - 1];
-    const fecha = last ? toISO(addDays(parseDate(last.fecha), 7)) : toISO(today());
-    const s = { id: newId(), fecha, tipo: "teoria", modulo: last ? last.modulo : state.data.modulos[0].id, parte: "", secciones: [] };
-    state.data.sesiones.push(s);
-    state.selected = s.id;
-    commit();
+  // Siguiente / anterior día de clase según el plan (miércoles y sábado, saltando semanas marcadas).
+  function stepSlot(fecha, dir) {
+    const dias = planDias();
+    const skip = new Set((state.data.plan && state.data.plan.saltar) || []);
+    let d = parseDate(fecha);
+    for (let i = 0; i < 400; i++) {
+      d = addDays(d, dir);
+      if (dias.includes(d.getDay()) && !skip.has(toISO(startOfWeek(d)))) return toISO(d);
+    }
+    return fecha;
   }
 
-  function duplicate(s) {
-    const c = { ...s, id: newId(), secciones: [...s.secciones], fecha: toISO(addDays(parseDate(s.fecha), 7)) };
-    state.data.sesiones.push(c);
-    state.selected = c.id;
-    commit();
+  // Posición (índice en la lista ordenada) donde termina un módulo.
+  function endOfModule(modId) {
+    const list = sorted();
+    const order = (id) => state.data.modulos.findIndex((m) => m.id === id);
+    let p = -1;
+    list.forEach((x, i) => { if (order(x.modulo) <= order(modId)) p = i; });
+    return p + 1;
+  }
+
+  function insertAt(p, ses) {
+    const list = sorted();
+    if (p >= list.length) ses.fecha = list.length ? stepSlot(list[list.length - 1].fecha, 1) : toISO(addDays(startOfWeek(today()), planDias()[0] - 1));
+    else {
+      ses.fecha = list[p].fecha;
+      for (let i = list.length - 1; i >= p; i--) list[i].fecha = stepSlot(list[i].fecha, 1);
+    }
+    state.data.sesiones.push(ses);
+  }
+
+  function addSession() {
+    if (!state.editing) return;
+    state.adding = { modulo: state.data.modulos[0].id, pos: null };
+    state.selected = null;
+    renderBoard();
+    renderDetail();
+    $("#detail").scrollIntoView({ block: "nearest" });
+  }
+
+  function renderAddPanel(box) {
+    const a = state.adding;
+    const list = sorted();
+    const mod = modById(a.modulo);
+    const own = list.map((x, i) => ({ x, i })).filter((o) => o.x.modulo === a.modulo);
+    const endP = endOfModule(a.modulo);
+    if (a.pos === null || a.pos > list.length) a.pos = endP;
+    const fechaNueva = a.pos >= list.length ? (list.length ? stepSlot(list[list.length - 1].fecha, 1) : null) : list[a.pos].fecha;
+    const despues = list.length - a.pos;
+    const tipoDefault = fechaNueva && parseDate(fechaNueva).getDay() === planDias()[1] ? "practica" : "teoria";
+    if (!a.tipo) a.tipo = tipoDefault;
+    box.style.setProperty("--c", mod?.color || "#888");
+
+    const opts = own.map((o) => el("button", {
+      type: "button", class: "pick", "aria-pressed": String(a.pos === o.i),
+      onclick: () => { a.pos = o.i; a.tipo = null; renderDetail(); }
+    }, shortDay(parseDate(o.x.fecha)) + " " + dm(parseDate(o.x.fecha)).replace(/^\d+ (de )?/, "")));
+    opts.push(el("button", {
+      type: "button", class: "pick", "aria-pressed": String(a.pos === endP),
+      onclick: () => { a.pos = endP; a.tipo = null; renderDetail(); }
+    }, "Al final del módulo"));
+
+    box.append(el("div", { class: "form" },
+      el("h3", { class: "detail__date", style: "font-size:1.35rem" }, "Agregar sesión"),
+      el("label", {}, "Módulo",
+        el("select", { onchange: (e) => { a.modulo = e.target.value; a.pos = null; a.tipo = null; renderDetail(); } },
+          ...state.data.modulos.map((m) => el("option", { value: m.id, selected: m.id === a.modulo }, `M${m.capitulo} ${m.nombre}`)))),
+      el("fieldset", { class: "picks" }, el("legend", {}, "Fecha de la sesión nueva"), ...opts),
+      el("label", {}, "Tipo",
+        el("select", { onchange: (e) => { a.tipo = e.target.value; } },
+          ...Object.entries(TIPOS).map(([k, v]) => el("option", { value: k, selected: a.tipo === k }, v)))),
+      el("p", { class: "form__hint", role: "status" }, fechaNueva
+        ? `Se agrega el ${longDate(parseDate(fechaNueva)).toLowerCase()}.${despues > 0 ? ` ${despues === 1 ? "La sesión siguiente se corre" : `Las ${despues} sesiones siguientes se corren`} un turno.` : ""}`
+        : "Se agrega como primera sesión."),
+      el("div", { class: "form__row" },
+        el("button", { type: "button", class: "btn btn--primary", onclick: () => {
+          const ses = { id: newId(), fecha: "", tipo: a.tipo || tipoDefault, modulo: a.modulo, parte: "Sesión adicional", secciones: [] };
+          insertAt(a.pos, ses);
+          state.adding = null;
+          state.selected = ses.id;
+          commit();
+          setEditMsg(`Sesión agregada el ${longDate(parseDate(ses.fecha)).toLowerCase()}. Elegí sus secciones en el panel de la derecha.`);
+        } }, "Agregar sesión"),
+        el("button", { type: "button", class: "btn", onclick: () => { state.adding = null; state.selected = (nextSession() || sorted()[0])?.id || null; renderBoard(); renderDetail(); } }, "Cancelar"))
+    ));
   }
 
   function remove(s) {
+    const list = sorted();
+    const p = list.findIndex((x) => x.id === s.id);
+    for (let i = p + 1; i < list.length; i++) list[i].fecha = stepSlot(list[i].fecha, -1);
     state.data.sesiones = state.data.sesiones.filter((x) => x.id !== s.id);
-    state.selected = sorted()[0]?.id || null;
+    state.selected = sorted()[Math.min(p, state.data.sesiones.length - 1)]?.id || null;
     commit();
-    setEditMsg(`Se eliminó la sesión del ${longDate(parseDate(s.fecha))}. Si fue un error, usá «Descartar cambios» para volver al cronograma publicado.`);
+    setEditMsg(`Se eliminó la sesión del ${longDate(parseDate(s.fecha)).toLowerCase()} y las siguientes se recorrieron un turno. Si fue un error, usá «Descartar cambios».`);
   }
 
   function exportJSON() {
@@ -419,6 +506,7 @@
 
   function resetLocal() {
     clearLocal();
+    state.adding = null;
     state.data = structuredClone(state.base);
     state.selected = (nextSession() || sorted()[0])?.id || null;
     renderAll();
@@ -524,6 +612,26 @@
     }
   }
 
+  function countChanges() {
+    if (!state.base || !state.data) return 0;
+    const key = (x) => JSON.stringify([x.fecha, x.tipo, x.modulo, x.parte, x.secciones]);
+    const before = new Map(state.base.sesiones.map((x) => [x.id, key(x)]));
+    const after = new Map(state.data.sesiones.map((x) => [x.id, key(x)]));
+    let n = 0;
+    for (const [id, k] of after) if (before.get(id) !== k) n++;
+    for (const id of before.keys()) if (!after.has(id)) n++;
+    const meta = (d) => JSON.stringify([d.plan || null, d.modulos.map((m) => m.semanas || null)]);
+    if (meta(state.base) !== meta(state.data)) n++;
+    return n;
+  }
+
+  function renderDraft() {
+    const bar = $("#draftbar");
+    const n = state.local ? countChanges() : 0;
+    bar.hidden = n === 0;
+    $("#draft-count").textContent = n === 1 ? "Borrador sin publicar: 1 cambio." : `Borrador sin publicar: ${n} cambios en el cronograma.`;
+  }
+
   function setEditMsg(msg) { $("#edit-msg").textContent = msg; }
 
   function download(name, content, type) {
@@ -567,6 +675,7 @@
     renderModules();
     renderResources();
     renderPlan();
+    renderDraft();
     $("#editbar").hidden = !state.editing;
   }
 
@@ -578,6 +687,7 @@
     }));
     $("#btn-edit").addEventListener("click", (e) => {
       state.editing = !state.editing;
+      state.adding = null;
       e.currentTarget.setAttribute("aria-pressed", String(state.editing));
       e.currentTarget.textContent = state.editing ? "Terminar edición" : "Editar cronograma";
       if (!state.selected) state.selected = sorted()[0]?.id || null;
@@ -589,6 +699,12 @@
     $("#btn-ics").addEventListener("click", exportICS);
     $("#save-form").addEventListener("submit", saveShared);
     $("#plan").addEventListener("submit", reorganize);
+    $("#draft-save").addEventListener("click", () => {
+      if (!state.editing) $("#btn-edit").click();
+      $("#save-form").scrollIntoView({ block: "center" });
+      $("#save-clave").focus();
+    });
+    $("#draft-discard").addEventListener("click", resetLocal);
   }
 
   async function init() {
