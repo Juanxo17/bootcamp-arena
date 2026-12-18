@@ -425,6 +425,71 @@
     setEditMsg("Se descartaron los cambios. Estás viendo el cronograma publicado.");
   }
 
+  /* ---------- Duración por módulo ---------- */
+  function chunk(list, n) {
+    const out = [];
+    let i = 0;
+    for (let k = 0; k < n; k++) {
+      const size = Math.ceil((list.length - i) / (n - k));
+      out.push(list.slice(i, i + size));
+      i += size;
+    }
+    return out;
+  }
+
+  // Recalcula todas las sesiones a partir de data.plan y de las semanas de cada módulo.
+  function generarCronograma(data) {
+    const plan = data.plan || { inicio: toISO(startOfWeek(today())), dias: [3, 6], saltar: [] };
+    const skip = new Set(plan.saltar || []);
+    let week = startOfWeek(parseDate(plan.inicio));
+    let n = 1;
+    const id = () => `s${String(n++).padStart(2, "0")}`;
+    const sesiones = [];
+    for (const m of data.modulos) {
+      const semanas = Math.max(1, Math.min(12, Number(m.semanas) || 1));
+      const grupos = chunk(m.secciones, semanas);
+      for (let w = 0; w < semanas; w++) {
+        while (skip.has(toISO(week))) week = addDays(week, 7);
+        const g = grupos[w] || [];
+        const parte = `Semana ${w + 1} de ${semanas}`;
+        sesiones.push({ id: id(), fecha: toISO(addDays(week, plan.dias[0] - 1)), tipo: "teoria", modulo: m.id, parte, secciones: g.map((s) => s.codigo) });
+        sesiones.push({ id: id(), fecha: toISO(addDays(week, plan.dias[1] - 1)), tipo: "practica", modulo: m.id, parte, secciones: g.filter((s) => !s.externa).map((s) => s.codigo) });
+        week = addDays(week, 7);
+      }
+    }
+    data.sesiones = sesiones;
+  }
+
+  function renderPlan() {
+    const box = $("#plan-fields");
+    if (!box) return;
+    box.textContent = "";
+    const plan = state.data.plan || {};
+    box.append(el("label", {}, "Semana de inicio",
+      el("input", { type: "date", id: "plan-inicio", value: plan.inicio || toISO(startOfWeek(today())), required: true })));
+    for (const m of state.data.modulos) {
+      const actual = new Set(state.data.sesiones.filter((s) => s.modulo === m.id).map((s) => toISO(startOfWeek(parseDate(s.fecha))))).size;
+      box.append(el("label", {}, `M${m.capitulo} ${m.nombre}`,
+        el("input", { type: "number", min: "1", max: "12", step: "1", "data-mod": m.id, value: String(m.semanas || actual || 1), required: true })));
+    }
+  }
+
+  function reorganize(e) {
+    e.preventDefault();
+    const inicio = $("#plan-inicio").value;
+    if (!inicio) { setEditMsg("Elegí la semana de inicio."); return; }
+    state.data.plan = { dias: [3, 6], saltar: [], ...(state.data.plan || {}), inicio: toISO(startOfWeek(parseDate(inicio))) };
+    document.querySelectorAll("#plan-fields input[data-mod]").forEach((inp) => {
+      const m = modById(inp.dataset.mod);
+      if (m) m.semanas = Math.max(1, Math.min(12, parseInt(inp.value, 10) || 1));
+    });
+    generarCronograma(state.data);
+    state.selected = sorted()[0]?.id || null;
+    commit();
+    const sesiones = sorted();
+    setEditMsg(`Cronograma reorganizado: ${sesiones.length} sesiones, del ${longDate(parseDate(sesiones[0].fecha)).toLowerCase()} al ${longDate(parseDate(sesiones[sesiones.length - 1].fecha)).toLowerCase()}. Revisalo y usá «Guardar para todos» para publicarlo.`);
+  }
+
   async function saveShared(e) {
     e.preventDefault();
     const clave = $("#save-clave").value;
@@ -501,6 +566,7 @@
     renderDetail();
     renderModules();
     renderResources();
+    renderPlan();
     $("#editbar").hidden = !state.editing;
   }
 
@@ -522,6 +588,7 @@
     $("#btn-reset").addEventListener("click", resetLocal);
     $("#btn-ics").addEventListener("click", exportICS);
     $("#save-form").addEventListener("submit", saveShared);
+    $("#plan").addEventListener("submit", reorganize);
   }
 
   async function init() {

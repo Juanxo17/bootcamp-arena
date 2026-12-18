@@ -159,6 +159,13 @@ code { font-size: 0.92em; background: rgba(24,32,45,0.08); padding: 0.05em 0.35e
 .editbar[hidden] { display: none; }
 .editbar__msg { max-width: 70ch; font-size: var(--step--1); color: #5B4A1C; }
 .editbar__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.plan { flex-basis: 100%; display: grid; gap: 0.6rem; padding-top: 0.85rem; border-top: 1px solid #E5CF94; }
+.plan__title { font-size: var(--step-0); font-family: var(--display); color: #3D3012; }
+.plan__hint { font-size: var(--step--1); color: #5B4A1C; max-width: 75ch; }
+.plan__fields { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.plan__fields label { display: grid; gap: 0.25rem; font-size: var(--step--1); color: #5B4A1C; }
+.plan__fields input { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 0.45rem 0.55rem; width: 9rem; }
+.plan > .btn { justify-self: start; }
 .savebar { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; padding-top: 0.85rem; border-top: 1px solid #E5CF94; }
 .savebar label { display: grid; gap: 0.25rem; font-size: var(--step--1); color: #5B4A1C; }
 .savebar input { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 0.45rem 0.55rem; min-width: 12rem; }

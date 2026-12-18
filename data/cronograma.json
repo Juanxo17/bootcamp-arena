@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-17",
   "bootcamp": {
     "nombre": "Bootcamp ARENA",
     "organizacion": "Semillero de Inteligencia Artificial",
     "director": "Profesor Gilber Alexis",
-    "nota_fechas": "Fechas tentativas. Se actualizan aquí a medida que se confirman."
+    "nota_fechas": "Cronograma tentativo. Cada monitor ajusta la duración de su módulo y las fechas se actualizan aquí."
   },
   "modulos": [
     {
@@ -16,14 +16,36 @@
       "color": "#3E5C8A",
       "url": "https://learn.arena.education/chapter0_fundamentals/",
       "secciones": [
-        { "codigo": "0.0", "nombre": "Prerequisites" },
-        { "codigo": "0.1", "nombre": "Ray Tracing" },
-        { "codigo": "0.2", "nombre": "CNNs & ResNets" },
-        { "codigo": "0.3", "nombre": "Optimization" },
-        { "codigo": "0.4", "nombre": "Backpropagation" },
-        { "codigo": "0.5.1", "nombre": "VAEs" },
-        { "codigo": "0.5.2", "nombre": "GANs" }
-      ]
+        {
+          "codigo": "0.0",
+          "nombre": "Prerequisites"
+        },
+        {
+          "codigo": "0.1",
+          "nombre": "Ray Tracing"
+        },
+        {
+          "codigo": "0.2",
+          "nombre": "CNNs & ResNets"
+        },
+        {
+          "codigo": "0.3",
+          "nombre": "Optimization"
+        },
+        {
+          "codigo": "0.4",
+          "nombre": "Backpropagation"
+        },
+        {
+          "codigo": "0.5.1",
+          "nombre": "VAEs"
+        },
+        {
+          "codigo": "0.5.2",
+          "nombre": "GANs"
+        }
+      ],
+      "semanas": 2
     },
     {
       "id": "M1",
@@ -33,19 +55,56 @@
       "color": "#6B4A9B",
       "url": "https://learn.arena.education/chapter1_transformer_interp/",
       "secciones": [
-        { "codigo": "1.1", "nombre": "Transformers from Scratch" },
-        { "codigo": "1.2", "nombre": "Intro to Mech Interp" },
-        { "codigo": "1.3.1", "nombre": "Linear Probes" },
-        { "codigo": "1.3.2", "nombre": "Function Vectors & Model Steering" },
-        { "codigo": "1.3.3", "nombre": "Interpretability with SAEs" },
-        { "codigo": "1.3.4", "nombre": "Activation Oracles" },
-        { "codigo": "1.4.1", "nombre": "Indirect Object Identification" },
-        { "codigo": "1.4.2", "nombre": "SAE Circuits" },
-        { "codigo": "1.5.1", "nombre": "Balanced Bracket Classifier" },
-        { "codigo": "1.5.2", "nombre": "Grokking & Modular Arithmetic" },
-        { "codigo": "1.5.3", "nombre": "OthelloGPT" },
-        { "codigo": "1.5.4", "nombre": "Superposition & SAEs" }
-      ]
+        {
+          "codigo": "1.1",
+          "nombre": "Transformers from Scratch"
+        },
+        {
+          "codigo": "1.2",
+          "nombre": "Intro to Mech Interp"
+        },
+        {
+          "codigo": "1.3.1",
+          "nombre": "Linear Probes"
+        },
+        {
+          "codigo": "1.3.2",
+          "nombre": "Function Vectors & Model Steering"
+        },
+        {
+          "codigo": "1.3.3",
+          "nombre": "Interpretability with SAEs"
+        },
+        {
+          "codigo": "1.3.4",
+          "nombre": "Activation Oracles"
+        },
+        {
+          "codigo": "1.4.1",
+          "nombre": "Indirect Object Identification"
+        },
+        {
+          "codigo": "1.4.2",
+          "nombre": "SAE Circuits"
+        },
+        {
+          "codigo": "1.5.1",
+          "nombre": "Balanced Bracket Classifier"
+        },
+        {
+          "codigo": "1.5.2",
+          "nombre": "Grokking & Modular Arithmetic"
+        },
+        {
+          "codigo": "1.5.3",
+          "nombre": "OthelloGPT"
+        },
+        {
+          "codigo": "1.5.4",
+          "nombre": "Superposition & SAEs"
+        }
+      ],
+      "semanas": 3
     },
     {
       "id": "M2",
@@ -55,17 +114,49 @@
       "color": "#1E7A72",
       "url": "https://learn.arena.education/chapter2_rl/",
       "secciones": [
-        { "codigo": "2.1", "nombre": "Intro to RL" },
-        { "codigo": "2.2.1", "nombre": "DQN" },
-        { "codigo": "2.2.2", "nombre": "VPG" },
-        { "codigo": "2.3", "nombre": "PPO" },
-        { "codigo": "2.3.2", "nombre": "Goal Misgeneralisation" },
-        { "codigo": "2.4.1", "nombre": "RLHF" },
-        { "codigo": "2.4.2", "nombre": "RLVR" },
-        { "codigo": "2.4.3", "nombre": "RLAIF" },
-        { "codigo": "2.5", "nombre": "MCTS & AlphaZero" },
-        { "codigo": "RL-C", "nombre": "Aprendizaje por refuerzo causal (The Causal AI Book)", "externa": true }
-      ]
+        {
+          "codigo": "2.1",
+          "nombre": "Intro to RL"
+        },
+        {
+          "codigo": "2.2.1",
+          "nombre": "DQN"
+        },
+        {
+          "codigo": "2.2.2",
+          "nombre": "VPG"
+        },
+        {
+          "codigo": "2.3",
+          "nombre": "PPO"
+        },
+        {
+          "codigo": "2.3.2",
+          "nombre": "Goal Misgeneralisation"
+        },
+        {
+          "codigo": "2.4.1",
+          "nombre": "RLHF"
+        },
+        {
+          "codigo": "2.4.2",
+          "nombre": "RLVR"
+        },
+        {
+          "codigo": "2.4.3",
+          "nombre": "RLAIF"
+        },
+        {
+          "codigo": "2.5",
+          "nombre": "MCTS & AlphaZero"
+        },
+        {
+          "codigo": "RL-C",
+          "nombre": "Aprendizaje por refuerzo causal (The Causal AI Book)",
+          "externa": true
+        }
+      ],
+      "semanas": 3
     },
     {
       "id": "M3",
@@ -75,12 +166,28 @@
       "color": "#B27A12",
       "url": "https://learn.arena.education/chapter3_llm_evals/",
       "secciones": [
-        { "codigo": "3.1", "nombre": "Intro to Evals" },
-        { "codigo": "3.2", "nombre": "Dataset Generation" },
-        { "codigo": "3.3", "nombre": "Running Evals with Inspect" },
-        { "codigo": "3.4", "nombre": "LLM Agents" },
-        { "codigo": "3.5", "nombre": "AI Control" }
-      ]
+        {
+          "codigo": "3.1",
+          "nombre": "Intro to Evals"
+        },
+        {
+          "codigo": "3.2",
+          "nombre": "Dataset Generation"
+        },
+        {
+          "codigo": "3.3",
+          "nombre": "Running Evals with Inspect"
+        },
+        {
+          "codigo": "3.4",
+          "nombre": "LLM Agents"
+        },
+        {
+          "codigo": "3.5",
+          "nombre": "AI Control"
+        }
+      ],
+      "semanas": 3
     },
     {
       "id": "M4",
@@ -90,37 +197,378 @@
       "color": "#A3394B",
       "url": "https://learn.arena.education/chapter4_alignment_science/",
       "secciones": [
-        { "codigo": "4.1", "nombre": "Emergent Misalignment" },
-        { "codigo": "4.2", "nombre": "Science of Misalignment" },
-        { "codigo": "4.3", "nombre": "Interpreting Reasoning Models" },
-        { "codigo": "4.4", "nombre": "LLM Psychology & Persona Vectors" },
-        { "codigo": "4.5", "nombre": "Investigator Agents" }
-      ]
+        {
+          "codigo": "4.1",
+          "nombre": "Emergent Misalignment"
+        },
+        {
+          "codigo": "4.2",
+          "nombre": "Science of Misalignment"
+        },
+        {
+          "codigo": "4.3",
+          "nombre": "Interpreting Reasoning Models"
+        },
+        {
+          "codigo": "4.4",
+          "nombre": "LLM Psychology & Persona Vectors"
+        },
+        {
+          "codigo": "4.5",
+          "nombre": "Investigator Agents"
+        }
+      ],
+      "semanas": 2
     }
   ],
   "sesiones": [
-    { "id": "s01", "fecha": "2026-12-28", "tipo": "teoria",   "modulo": "M0", "parte": "", "secciones": ["0.0", "0.1", "0.2", "0.3", "0.4", "0.5.1", "0.5.2"] },
-    { "id": "s02", "fecha": "2027-01-02", "tipo": "practica", "modulo": "M0", "parte": "", "secciones": ["0.0", "0.1", "0.2", "0.3", "0.4", "0.5.1", "0.5.2"] },
-    { "id": "s03", "fecha": "2027-01-06", "tipo": "teoria",   "modulo": "M1", "parte": "Primera parte", "secciones": ["1.1", "1.2", "1.3.1", "1.3.2", "1.3.3", "1.3.4"] },
-    { "id": "s04", "fecha": "2027-01-09", "tipo": "practica", "modulo": "M1", "parte": "Primera parte", "secciones": ["1.1", "1.2", "1.3.1", "1.3.2", "1.3.3", "1.3.4"] },
-    { "id": "s05", "fecha": "2027-01-13", "tipo": "teoria",   "modulo": "M1", "parte": "Segunda parte", "secciones": ["1.4.1", "1.4.2", "1.5.1", "1.5.2", "1.5.3", "1.5.4"] },
-    { "id": "s06", "fecha": "2027-01-16", "tipo": "practica", "modulo": "M1", "parte": "Segunda parte", "secciones": ["1.4.1", "1.4.2", "1.5.1", "1.5.2", "1.5.3", "1.5.4"] },
-    { "id": "s07", "fecha": "2027-01-20", "tipo": "teoria",   "modulo": "M2", "parte": "", "secciones": ["2.1", "2.2.1", "2.2.2", "2.3", "2.3.2"] },
-    { "id": "s08", "fecha": "2027-01-23", "tipo": "practica", "modulo": "M2", "parte": "", "secciones": ["2.1", "2.2.1", "2.2.2", "2.3", "2.3.2"] },
-    { "id": "s09", "fecha": "2027-01-27", "tipo": "teoria",   "modulo": "M2", "parte": "", "secciones": ["2.4.1", "2.4.2", "2.4.3", "2.5", "RL-C"] },
-    { "id": "s10", "fecha": "2027-01-30", "tipo": "practica", "modulo": "M2", "parte": "", "secciones": ["2.4.1", "2.4.2", "2.4.3", "2.5"] },
-    { "id": "s11", "fecha": "2027-02-03", "tipo": "teoria",   "modulo": "M3", "parte": "", "secciones": ["3.1", "3.2", "3.3"] },
-    { "id": "s12", "fecha": "2027-02-06", "tipo": "practica", "modulo": "M3", "parte": "", "secciones": ["3.1", "3.2", "3.3"] },
-    { "id": "s13", "fecha": "2027-02-10", "tipo": "teoria",   "modulo": "M3", "parte": "", "secciones": ["3.4", "3.5"] },
-    { "id": "s14", "fecha": "2027-02-13", "tipo": "practica", "modulo": "M3", "parte": "", "secciones": ["3.4", "3.5"] },
-    { "id": "s15", "fecha": "2027-02-17", "tipo": "teoria",   "modulo": "M4", "parte": "", "secciones": ["4.1", "4.2", "4.3", "4.4", "4.5"] },
-    { "id": "s16", "fecha": "2027-02-20", "tipo": "practica", "modulo": "M4", "parte": "", "secciones": ["4.1", "4.2", "4.3", "4.4", "4.5"] }
+    {
+      "id": "s01",
+      "fecha": "2027-01-06",
+      "tipo": "teoria",
+      "modulo": "M0",
+      "parte": "Semana 1 de 2",
+      "secciones": [
+        "0.0",
+        "0.1",
+        "0.2",
+        "0.3"
+      ]
+    },
+    {
+      "id": "s02",
+      "fecha": "2027-01-09",
+      "tipo": "practica",
+      "modulo": "M0",
+      "parte": "Semana 1 de 2",
+      "secciones": [
+        "0.0",
+        "0.1",
+        "0.2",
+        "0.3"
+      ]
+    },
+    {
+      "id": "s03",
+      "fecha": "2027-01-13",
+      "tipo": "teoria",
+      "modulo": "M0",
+      "parte": "Semana 2 de 2",
+      "secciones": [
+        "0.4",
+        "0.5.1",
+        "0.5.2"
+      ]
+    },
+    {
+      "id": "s04",
+      "fecha": "2027-01-16",
+      "tipo": "practica",
+      "modulo": "M0",
+      "parte": "Semana 2 de 2",
+      "secciones": [
+        "0.4",
+        "0.5.1",
+        "0.5.2"
+      ]
+    },
+    {
+      "id": "s05",
+      "fecha": "2027-01-20",
+      "tipo": "teoria",
+      "modulo": "M1",
+      "parte": "Semana 1 de 3",
+      "secciones": [
+        "1.1",
+        "1.2",
+        "1.3.1",
+        "1.3.2"
+      ]
+    },
+    {
+      "id": "s06",
+      "fecha": "2027-01-23",
+      "tipo": "practica",
+      "modulo": "M1",
+      "parte": "Semana 1 de 3",
+      "secciones": [
+        "1.1",
+        "1.2",
+        "1.3.1",
+        "1.3.2"
+      ]
+    },
+    {
+      "id": "s07",
+      "fecha": "2027-01-27",
+      "tipo": "teoria",
+      "modulo": "M1",
+      "parte": "Semana 2 de 3",
+      "secciones": [
+        "1.3.3",
+        "1.3.4",
+        "1.4.1",
+        "1.4.2"
+      ]
+    },
+    {
+      "id": "s08",
+      "fecha": "2027-01-30",
+      "tipo": "practica",
+      "modulo": "M1",
+      "parte": "Semana 2 de 3",
+      "secciones": [
+        "1.3.3",
+        "1.3.4",
+        "1.4.1",
+        "1.4.2"
+      ]
+    },
+    {
+      "id": "s09",
+      "fecha": "2027-02-03",
+      "tipo": "teoria",
+      "modulo": "M1",
+      "parte": "Semana 3 de 3",
+      "secciones": [
+        "1.5.1",
+        "1.5.2",
+        "1.5.3",
+        "1.5.4"
+      ]
+    },
+    {
+      "id": "s10",
+      "fecha": "2027-02-06",
+      "tipo": "practica",
+      "modulo": "M1",
+      "parte": "Semana 3 de 3",
+      "secciones": [
+        "1.5.1",
+        "1.5.2",
+        "1.5.3",
+        "1.5.4"
+      ]
+    },
+    {
+      "id": "s11",
+      "fecha": "2027-02-10",
+      "tipo": "teoria",
+      "modulo": "M2",
+      "parte": "Semana 1 de 3",
+      "secciones": [
+        "2.1",
+        "2.2.1",
+        "2.2.2",
+        "2.3"
+      ]
+    },
+    {
+      "id": "s12",
+      "fecha": "2027-02-13",
+      "tipo": "practica",
+      "modulo": "M2",
+      "parte": "Semana 1 de 3",
+      "secciones": [
+        "2.1",
+        "2.2.1",
+        "2.2.2",
+        "2.3"
+      ]
+    },
+    {
+      "id": "s13",
+      "fecha": "2027-02-17",
+      "tipo": "teoria",
+      "modulo": "M2",
+      "parte": "Semana 2 de 3",
+      "secciones": [
+        "2.3.2",
+        "2.4.1",
+        "2.4.2"
+      ]
+    },
+    {
+      "id": "s14",
+      "fecha": "2027-02-20",
+      "tipo": "practica",
+      "modulo": "M2",
+      "parte": "Semana 2 de 3",
+      "secciones": [
+        "2.3.2",
+        "2.4.1",
+        "2.4.2"
+      ]
+    },
+    {
+      "id": "s15",
+      "fecha": "2027-02-24",
+      "tipo": "teoria",
+      "modulo": "M2",
+      "parte": "Semana 3 de 3",
+      "secciones": [
+        "2.4.3",
+        "2.5",
+        "RL-C"
+      ]
+    },
+    {
+      "id": "s16",
+      "fecha": "2027-02-27",
+      "tipo": "practica",
+      "modulo": "M2",
+      "parte": "Semana 3 de 3",
+      "secciones": [
+        "2.4.3",
+        "2.5"
+      ]
+    },
+    {
+      "id": "s17",
+      "fecha": "2027-03-03",
+      "tipo": "teoria",
+      "modulo": "M3",
+      "parte": "Semana 1 de 3",
+      "secciones": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "id": "s18",
+      "fecha": "2027-03-06",
+      "tipo": "practica",
+      "modulo": "M3",
+      "parte": "Semana 1 de 3",
+      "secciones": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "id": "s19",
+      "fecha": "2027-03-10",
+      "tipo": "teoria",
+      "modulo": "M3",
+      "parte": "Semana 2 de 3",
+      "secciones": [
+        "3.3",
+        "3.4"
+      ]
+    },
+    {
+      "id": "s20",
+      "fecha": "2027-03-13",
+      "tipo": "practica",
+      "modulo": "M3",
+      "parte": "Semana 2 de 3",
+      "secciones": [
+        "3.3",
+        "3.4"
+      ]
+    },
+    {
+      "id": "s21",
+      "fecha": "2027-03-17",
+      "tipo": "teoria",
+      "modulo": "M3",
+      "parte": "Semana 3 de 3",
+      "secciones": [
+        "3.5"
+      ]
+    },
+    {
+      "id": "s22",
+      "fecha": "2027-03-20",
+      "tipo": "practica",
+      "modulo": "M3",
+      "parte": "Semana 3 de 3",
+      "secciones": [
+        "3.5"
+      ]
+    },
+    {
+      "id": "s23",
+      "fecha": "2027-03-31",
+      "tipo": "teoria",
+      "modulo": "M4",
+      "parte": "Semana 1 de 2",
+      "secciones": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ]
+    },
+    {
+      "id": "s24",
+      "fecha": "2027-04-03",
+      "tipo": "practica",
+      "modulo": "M4",
+      "parte": "Semana 1 de 2",
+      "secciones": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ]
+    },
+    {
+      "id": "s25",
+      "fecha": "2027-04-07",
+      "tipo": "teoria",
+      "modulo": "M4",
+      "parte": "Semana 2 de 2",
+      "secciones": [
+        "4.4",
+        "4.5"
+      ]
+    },
+    {
+      "id": "s26",
+      "fecha": "2027-04-10",
+      "tipo": "practica",
+      "modulo": "M4",
+      "parte": "Semana 2 de 2",
+      "secciones": [
+        "4.4",
+        "4.5"
+      ]
+    }
   ],
   "recursos": [
-    { "nombre": "Material de estudio de ARENA", "descripcion": "Lecturas y ejercicios de los cinco capítulos.", "url": "https://learn.arena.education" },
-    { "nombre": "Notebooks de ARENA en GitHub", "descripcion": "Código de los ejercicios, con soluciones, listo para abrir en Colab.", "url": "https://github.com/ARENA-education/ARENA_materials" },
-    { "nombre": "Requisitos de cómputo", "descripcion": "GPU, memoria y claves de API que pide cada sección.", "url": "https://learn.arena.education/system-requirements/" },
-    { "nombre": "Carpeta compartida", "descripcion": "Presentaciones, notebooks y materiales de cada módulo.", "url": "https://drive.google.com/drive/folders/1fU1bNXamIKkBmrUFXCzwmqWl_UYa5SMP" },
-    { "nombre": "Tablero de coordinación", "descripcion": "Preparación de módulos y sesiones del equipo de monitores.", "url": "https://trello.com/b/ylyfsEcr/bootcamp-arena-semillero-ia" }
-  ]
+    {
+      "nombre": "Material de estudio de ARENA",
+      "descripcion": "Lecturas y ejercicios de los cinco capítulos.",
+      "url": "https://learn.arena.education"
+    },
+    {
+      "nombre": "Notebooks de ARENA en GitHub",
+      "descripcion": "Código de los ejercicios, con soluciones, listo para abrir en Colab.",
+      "url": "https://github.com/ARENA-education/ARENA_materials"
+    },
+    {
+      "nombre": "Requisitos de cómputo",
+      "descripcion": "GPU, memoria y claves de API que pide cada sección.",
+      "url": "https://learn.arena.education/system-requirements/"
+    },
+    {
+      "nombre": "Carpeta compartida",
+      "descripcion": "Presentaciones, notebooks y materiales de cada módulo.",
+      "url": "https://drive.google.com/drive/folders/1fU1bNXamIKkBmrUFXCzwmqWl_UYa5SMP"
+    },
+    {
+      "nombre": "Tablero de coordinación",
+      "descripcion": "Preparación de módulos y sesiones del equipo de monitores.",
+      "url": "https://trello.com/b/ylyfsEcr/bootcamp-arena-semillero-ia"
+    }
+  ],
+  "plan": {
+    "inicio": "2027-01-04",
+    "dias": [
+      3,
+      6
+    ],
+    "saltar": [
+      "2027-03-22"
+    ]
+  }
 }

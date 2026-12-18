@@ -72,6 +72,12 @@
             <button type="button" class="btn btn--danger" id="btn-reset">Descartar cambios</button>
             <button type="button" class="btn btn--quiet" id="btn-export">Descargar copia</button>
           </div>
+          <form class="plan" id="plan" aria-labelledby="plan-titulo">
+            <h3 class="plan__title" id="plan-titulo">Duración por módulo</h3>
+            <p class="plan__hint">Escribí cuántas semanas dura cada módulo y pulsá «Reorganizar cronograma». Las fechas de todos los módulos se recalculan en orden y las secciones se reparten entre las semanas. Los ajustes hechos sesión por sesión se reemplazan.</p>
+            <div class="plan__fields" id="plan-fields"></div>
+            <button type="submit" class="btn">Reorganizar cronograma</button>
+          </form>
           <form class="savebar" id="save-form">
             <label>Tu nombre
               <input type="text" id="save-autor" autocomplete="name" maxlength="60" placeholder="Opcional">
