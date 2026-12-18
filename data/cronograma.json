@@ -530,34 +530,6 @@
         "4.3",
         "4.4"
       ]
-    },
-    {
-      "id": "s27",
-      "fecha": "2027-04-14",
-      "tipo": "teoria",
-      "modulo": "M4",
-      "parte": "Semana 3 de 3",
-      "secciones": [
-        "4.5"
-      ]
-    },
-    {
-      "id": "s28",
-      "fecha": "2027-04-17",
-      "tipo": "practica",
-      "modulo": "M4",
-      "parte": "Semana 3 de 3",
-      "secciones": [
-        "4.5"
-      ]
-    },
-    {
-      "id": "s29",
-      "fecha": "2027-04-21",
-      "tipo": "teoria",
-      "modulo": "M4",
-      "parte": "Sesión adicional",
-      "secciones": []
     }
   ],
   "recursos": [
